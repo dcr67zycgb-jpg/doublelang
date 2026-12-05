@@ -1073,11 +1073,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  * приходится считать руками, сверяя CRM с рекламным кабинетом, и по блокам
  * страницы она не разбивается вовсе.
  * block - откуда пришла заявка (hero_form, exams_section, teacher_card, чат). */
-function dlGoal(name, block){
-  try{ if(window.ym) ym(110288328,'reachGoal',name,{block:block||''}); }catch(e){}
+function dlGoal(name, block, extra){
+  var prm={block:block||''}; if(extra) for(var k in extra) prm[k]=extra[k];
+  try{ if(window.ym) ym(110288328,'reachGoal',name,prm); }catch(e){}
   try{ (window.dataLayer=window.dataLayer||[]).push({event:name,form_block:block||''}); }catch(e){}
 }
 window.dlGoal=dlGoal;
+/* lead_error - заявка НЕ ушла: человек нажал кнопку и увидел ошибку.
+ * reason: turnstile (токен не пришёл за 8 с, запрос не отправлялся), http_NNN
+ * (сервер ответил отказом), network (запрос не дошёл: так браузеры называют
+ * сетевой сбой fetch - Chrome, Firefox, Safari), phone (assets/dl-phone.js
+ * не выпустил заявку: номер не прошёл проверку - например, не загрузилась маска
+ * IMask), blocked (антибот-перехватчик: honeypot или отправка быстрее 3 с после
+ * загрузки), other (всё прочее, например ошибка в самом обработчике).
+ * Без этой цели сбой формы виден только в консоли браузера посетителя,
+ * то есть нигде. */
+function dlLeadError(block, e){
+  var m=String((e&&e.message)||e||''), r='other', h=m.match(/http (\d+)/);
+  if(m.indexOf('turnstile')===0) r='turnstile';
+  else if(m.indexOf('dl-phone')===0) r='phone';
+  else if(m.indexOf('lead blocked')===0) r='blocked';
+  else if(h) r='http_'+h[1];
+  else if(/^network$|Failed to fetch|NetworkError|Load failed/i.test(m)) r='network';
+  dlGoal('lead_error', block, {reason:r});
+}
+window.dlLeadError=dlLeadError;
+/* form_start - первый ввод в поле телефона, один раз на блок за загрузку
+ * страницы. Вместе с lead_submit разводит «не начинают заполнять» и «начали,
+ * но не отправили». Клик по кнопке не годится: форма стоит в первом экране.
+ * Слушатель на document: поле телефона в чате создаётся позже, по ходу диалога. */
+(function(){
+  var seen={};
+  document.addEventListener('input', function(ev){
+    var t=ev.target;
+    if(!t || !t.matches || !t.matches('input[type="tel"]')) return;
+    var b = t.id==='hero-tel' ? 'hero_form'
+          : t.id==='modal-tel' ? ((document.getElementById('modal-source-val')||{}).value||'modal')
+          : t.id==='dl-phone-inp' ? 'chat'
+          : (t.closest && t.closest('#lead-form,#main-phone-field,#fstep1')) ? 'main_form' : 'other';
+    if(seen[b]) return; seen[b]=1;
+    dlGoal('form_start', b);
+  }, true);
+})();
 </script>
 <div id="cursor-dot">DL</div>
 <div id="cursor-ring"></div>
@@ -2003,6 +2040,7 @@ document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{c
         if(window.dlGoal) dlGoal('lead_submit','main_form'); window.location.href='thank-you.html';
       }).catch(function(e){
         console.error('Lead submit failed:', e);
+        if(window.dlLeadError) dlLeadError('main_form', e);
         b.disabled=false;
         b.textContent='Ошибка — нажмите ещё раз';
         b.style.background='#e05555';
@@ -2221,6 +2259,7 @@ function closeModal(){
         window.location.href='thank-you.html';
       }).catch(function(e){
         console.error('Lead submit failed:', e);
+        if(window.dlLeadError) dlLeadError(mBlock||'modal', e);
         submitBtn.style.background='#e05555';
         submitBtn.textContent='Ошибка — попробуйте ещё раз';
       });
@@ -2254,6 +2293,7 @@ function closeModal(){
       if(window.dlGoal) dlGoal('lead_submit','hero_form'); window.location.href='thank-you.html';
     }).catch(function(e){
       console.error('Hero lead submit failed:', e);
+      if(window.dlLeadError) dlLeadError('hero_form', e);
       btn.disabled=false;
       btn.textContent='Ошибка — нажмите ещё раз';
       btn.style.background='#e05555';
@@ -2651,12 +2691,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
       if(xhr.readyState===4){
         try{t.remove();}catch(e){}
         if(xhr.status>=200&&xhr.status<300){ if(window.dlGoal) dlGoal('lead_submit','chat'); showSuccess(); }
-        else { console.error('Chat lead submit failed, status', xhr.status); showChatError(); }
+        else { console.error('Chat lead submit failed, status', xhr.status); if(window.dlLeadError) dlLeadError('chat', 'http '+xhr.status); showChatError(); }
       }
     };
     xhr.onerror=function(){
       try{t.remove();}catch(e){}
       console.error('Chat lead submit network error');
+      if(window.dlLeadError) dlLeadError('chat', 'network');
       showChatError();
     };
     xhr.send(JSON.stringify({phone:userData.phone,name:userData.name||'',goal:userData.goal||'',source:'https://doublelang-online-school.com/dutch',message:'Заявка из: чат на сайте',page:window.location.href}));

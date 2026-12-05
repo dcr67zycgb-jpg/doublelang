@@ -48,6 +48,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    * перезагрузке или прямом заходе (заявки не было вовсе). Вторых заведомо больше —
    * это те самые лишние загрузки, которые мы и чиним. Считать их вместе значило бы
    * выдать перезагрузки за потери. */
+  /* Флаг для цели Метрики в конце страницы: она тоже должна считать заявку,
+   * а не загрузку страницы (до 12.2026 срабатывала на каждой перезагрузке). */
+  window.dlLeadOk=ok;
   if(ok){ fbq('track','Lead',{},o); try{localStorage.removeItem('dl_eid');}catch(e){} }
   else if(blocked){ try{fbq('trackCustom','DL_LeadNoStorage');}catch(e){} }})();
   </script>
@@ -192,6 +195,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <script>/* Цель «заявка» для Яндекс.Метрики. Зеркалитвыше: пиксель событие слал, Метрика — нет. */
-try{ym(110367168,'reachGoal','lead');}catch(e){}</script>
+if(window.dlLeadOk){ try{ym(110367168,'reachGoal','lead');}catch(e){} }</script>
 </body>
 </html>
