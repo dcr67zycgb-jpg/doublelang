@@ -2813,7 +2813,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
       var why = isSpam();
       if (why) {
         try{ console.warn('[guard] blocked:', why); }catch(e){}
-        return Promise.resolve(new Response(JSON.stringify({ok:true}), {status:200, headers:{'Content-Type':'application/json'}}));
+        /* Раньше здесь возвращался поддельный {"ok":true} со статусом 200.
+           Форма считала отправку успешной, закрывалась и уводила на
+           thank-you.html — а заявка не уходила никуда. Человек был уверен,
+           что записался. Настоящий отказ показывает ошибку и даёт повторить. */
+        return Promise.reject(new Error('lead blocked: ' + why));
       }
     }
     return origFetch.apply(this, arguments);
