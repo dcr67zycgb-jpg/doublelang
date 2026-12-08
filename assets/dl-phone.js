@@ -386,6 +386,27 @@
       return;
     }
     if (!/^\s*\d/.test(data)) return;
+    /* Код страны подставлен заранее (по IP или часовому поясу), а номер набирают
+     * по-местному, с внутреннего нуля: «+31» и дальше «06 12345678». Маска принимала
+     * этот ноль за первую цифру номера и отрезала последнюю: голландцу проверка
+     * отвечала «не хватает 1 цифры» на полностью набранный номер, а у «+32» неверный
+     * номер без последней цифры уходил в CRM молча. С 21.08.2026 (399e045) так
+     * отказывали всем, кто набирал 06… поверх подставленного +31.
+     *
+     * Ноль сразу после одного только кода — внутренний, его не вводим. Признак
+     * dlTrunk хранит код, после которого ноль уже снят: второй ноль подряд («00…»)
+     * дальше разберёт parse(). Сбрасывается, когда поле очищено (ниже) или код
+     * сменился — тогда признак хранит другой код и не совпадает. */
+    var only = digits(input.value), cc = COUNTRIES[only];
+    if (only && cc && cc.trunk && input.dataset.dlTrunk !== only) {
+      var dd = digits(data);
+      if (dd.charAt(0) === cc.trunk && dd.indexOf('00') !== 0) {
+        event.preventDefault();
+        input.dataset.dlTrunk = only;
+        if (dd.length > 1) setTel(input, '+' + only + dd.slice(1));
+        return;
+      }
+    }
     if (digits(input.value)) return;                  // код или часть номера уже есть
     if (input.dataset.dlPlus === '1') return;         // свой «+» — код вводит сам
     var code = defaultCode();
@@ -394,7 +415,9 @@
     if (d.indexOf('00') === 0) return;
     if (d.charAt(0) === '8') { event.preventDefault(); setTel(input, '+7' + d.slice(1)); return; }
     var trunk = COUNTRIES[code].trunk;
-    if (trunk && d.charAt(0) === trunk) d = d.slice(1);
+    /* Ноль здесь уже снят — признак тот же, что выше: иначе следующий ноль («00…»
+       по одной цифре) снимался бы вторым, и вместо отказа уходил неверный номер. */
+    if (trunk && d.charAt(0) === trunk) { d = d.slice(1); input.dataset.dlTrunk = code; }
     event.preventDefault();
     setTel(input, '+' + code + d);
   }, true);
@@ -405,6 +428,9 @@
     if (input.matches && input.matches('input[type="tel"]') &&
         !String(input.value || '').replace(/[\s+]/g, '')) {
       if (!String(input.value || '').trim()) delete input.dataset.dlPlus;
+      /* Поле без цифр — следующая попытка снова с начала: ноль после кода опять
+         внутренний, даже если в прошлой попытке он уже снимался. */
+      delete input.dataset.dlTrunk;
     }
   }, true);
 
