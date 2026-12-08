@@ -1007,15 +1007,16 @@ window.dlGoal=dlGoal;
  * (сервер ответил отказом), network (запрос не дошёл: так браузеры называют
  * сетевой сбой fetch - Chrome, Firefox, Safari), phone (assets/dl-phone.js
  * не выпустил заявку: номер не прошёл проверку - например, не загрузилась маска
- * IMask), blocked (антибот-перехватчик: honeypot или отправка быстрее 3 с после
- * загрузки), other (всё прочее, например ошибка в самом обработчике).
+ * IMask), blocked_honeypot / blocked_too_fast (антибот-перехватчик: заполнено
+ * скрытое поле-ловушка / отправка быстрее 3 с после загрузки; раздельно, чтобы
+ * было видно, какое правило режет живых людей), other (всё прочее, например ошибка в самом обработчике).
  * Без этой цели сбой формы виден только в консоли браузера посетителя,
  * то есть нигде. */
 function dlLeadError(block, e){
   var m=String((e&&e.message)||e||''), r='other', h=m.match(/http (\d+)/);
   if(m.indexOf('turnstile')===0) r='turnstile';
   else if(m.indexOf('dl-phone')===0) r='phone';
-  else if(m.indexOf('lead blocked')===0) r='blocked';
+  else if(m.indexOf('lead blocked')===0) r='blocked_'+((m.split(': ')[1]||'').trim()||'unknown');
   else if(h) r='http_'+h[1];
   else if(/^network$|Failed to fetch|NetworkError|Load failed/i.test(m)) r='network';
   dlGoal('lead_error', block, {reason:r});
@@ -2633,7 +2634,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
       if(xhr.readyState===4){
         try{t.remove();}catch(e){}
         if(xhr.status>=200&&xhr.status<300){ if(window.dlGoal) dlGoal('lead_submit','chat'); showSuccess(); }
-        else { console.error('Chat lead submit failed, status', xhr.status); if(window.dlLeadError) dlLeadError('chat', 'http '+xhr.status); showChatError(); }
+        else { console.error('Chat lead submit failed, status', xhr.status); if(window.dlLeadError) dlLeadError('chat', xhr.__dlBlocked ? 'lead blocked: '+xhr.__dlBlocked : 'http '+xhr.status); showChatError(); }
       }
     };
     xhr.onerror=function(){
@@ -2782,13 +2783,18 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   var origSend = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.open = function(m,u){ this.__u = u || ''; return origOpen.apply(this, arguments); };
   XMLHttpRequest.prototype.send = function(){
-    if (this.__u && this.__u.indexOf(LEAD_URL) !== -1 && isSpam()) {
+    var why = (this.__u && this.__u.indexOf(LEAD_URL) !== -1) ? isSpam() : null;
+    if (why) {
       var self=this;
+      /* Раньше здесь подделывался ответ 200: чат показывал «заявка принята», а
+         заявка не уходила никуда (та же поломка, что была у fetch выше). Теперь
+         status 0 - обработчик чата уходит в ветку ошибки и показывает её
+         человеку, а __dlBlocked даёт lead_error причину blocked, а не http_0. */
+      self.__dlBlocked = why;
       setTimeout(function(){
         try{
-          Object.defineProperty(self,'status',{value:200});
+          Object.defineProperty(self,'status',{value:0});
           Object.defineProperty(self,'readyState',{value:4});
-          if(typeof self.onload==='function') self.onload();
           if(typeof self.onreadystatechange==='function') self.onreadystatechange();
         }catch(e){}
       },250);
