@@ -150,33 +150,33 @@
     var p = parse(value);
 
     if (p.empty) {
-      return { ok: false, message: 'Укажите номер телефона' };
+      return { ok: false, code: 'empty', message: 'Укажите номер телефона' };
     }
     if (p.unknownCode) {
       /* Пример — код раздела, где человек находится: «+31» на французской странице
        * советовал чужую страну. Вне языковых разделов остаётся +31, как было. */
-      return { ok: false, message: 'Номер должен начинаться с кода страны, например +' + (defaultCode() || '31') };
+      return { ok: false, code: 'no_code', message: 'Номер должен начинаться с кода страны, например +' + (defaultCode() || '31') };
     }
     if (!p.rest.length) {
-      return { ok: false, message: 'После кода +' + p.code + ' введите сам номер' };
+      return { ok: false, code: 'no_number', message: 'После кода +' + p.code + ' введите сам номер' };
     }
     if (p.rest.length < p.country.min) {
       var need = p.country.min - p.rest.length;
       return {
-        ok: false,
+        ok: false, code: 'short',
         message: 'Номер неполный: не хватает ' + need + ' ' + plural(need, 'цифры', 'цифр', 'цифр')
       };
     }
     if (p.rest.length > p.country.max) {
       return {
-        ok: false,
+        ok: false, code: 'long',
         message: 'В номере лишние цифры: для страны +' + p.code + ' их должно быть ' +
                  (p.country.min === p.country.max ? p.country.min : p.country.min + '–' + p.country.max)
       };
     }
     /* Одна и та же цифра подряд - заведомо тестовый ввод. */
     if (/^(\d)\1+$/.test(p.rest)) {
-      return { ok: false, message: 'Похоже, номер введён не полностью' };
+      return { ok: false, code: 'repeat', message: 'Похоже, номер введён не полностью' };
     }
     return { ok: true, normalized: '+' + p.code + p.rest, trimmed: p.trimmed };
   }
@@ -442,11 +442,18 @@
     }
   }
 
+  /* Какое правило отклонило последнюю заявку: уходит в текст ошибки
+   * ('dl-phone: short'), а оттуда в lead_error / reason=phone_short. Раньше все
+   * шесть правил сливались в одну строку, и в Метрике было видно только
+   * «валидатор отказал», но не почему. */
+  var lastRejectCode = '';
+
   function leadAllowed(body) {
     var phone = phoneFromBody(body);
     if (phone === null) return true;    // payload не разобрался - не мешаем
     var result = validate(phone);
     if (result.ok) return true;
+    lastRejectCode = result.code || 'invalid';
 
     /* Показываем причину на видимом поле, иначе отказ выглядит как «зависло». */
     var inputs = document.querySelectorAll('input[type="tel"]');
@@ -519,7 +526,7 @@
       var url = (typeof input === 'string') ? input : (input && input.url) || '';
       var isLead = url.indexOf(LEAD_ENDPOINT) !== -1;
       if (isLead && init && !leadAllowed(init.body)) {
-        return Promise.reject(new Error('dl-phone: номер телефона не заполнен'));
+        return Promise.reject(new Error('dl-phone: ' + (lastRejectCode || 'invalid')));
       }
       if (!isLead) return _fetch.apply(this, arguments);
       /* .then пропускает отказы дальше сам, ловить их здесь не нужно:
@@ -545,6 +552,7 @@
      * сервера, и его обрабатывает тот же код, что любой другой отказ. */
     if (this.__dlLead && !leadAllowed(body)) {
       var blocked = this;
+      blocked.__dlPhone = lastRejectCode || 'invalid';   // для lead_error в чате, иначе там http_422
       setTimeout(function () {
         try {
           Object.defineProperty(blocked, 'readyState', { value: 4, configurable: true });
