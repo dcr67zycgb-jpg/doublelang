@@ -1011,9 +1011,9 @@ window.dlGoal=dlGoal;
 /* lead_error - заявка НЕ ушла: человек нажал кнопку и увидел ошибку.
  * reason: turnstile (токен не пришёл за 8 с, запрос не отправлялся), http_NNN
  * (сервер ответил отказом), network (запрос не дошёл: так браузеры называют
- * сетевой сбой fetch - Chrome, Firefox, Safari), phone (assets/dl-phone.js
- * не выпустил заявку: номер не прошёл проверку - например, не загрузилась маска
- * IMask), blocked_honeypot / blocked_too_fast (антибот-перехватчик: заполнено
+ * сетевой сбой fetch - Chrome, Firefox, Safari), phone_<правило> (assets/
+ * dl-phone.js не выпустил заявку: empty / no_code / no_number / short / long /
+ * repeat - см. validate() там же; просто phone - старая версия скрипта из кэша), blocked_honeypot / blocked_too_fast (антибот-перехватчик: заполнено
  * скрытое поле-ловушка / отправка быстрее 3 с после загрузки; раздельно, чтобы
  * было видно, какое правило режет живых людей), other (всё прочее, например ошибка в самом обработчике).
  * Без этой цели сбой формы виден только в консоли браузера посетителя,
@@ -1021,7 +1021,7 @@ window.dlGoal=dlGoal;
 function dlLeadError(block, e){
   var m=String((e&&e.message)||e||''), r='other', h=m.match(/http (\d+)/);
   if(m.indexOf('turnstile')===0) r='turnstile';
-  else if(m.indexOf('dl-phone')===0) r='phone';
+  else if(m.indexOf('dl-phone')===0){ var pc=m.slice(9).trim(); r=/^[a-z_]+$/.test(pc) ? 'phone_'+pc : 'phone'; }
   else if(m.indexOf('lead blocked')===0) r='blocked_'+((m.split(': ')[1]||'').trim()||'unknown');
   else if(h) r='http_'+h[1];
   else if(/^network$|Failed to fetch|NetworkError|Load failed/i.test(m)) r='network';
@@ -2640,7 +2640,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
       if(xhr.readyState===4){
         try{t.remove();}catch(e){}
         if(xhr.status>=200&&xhr.status<300){ if(window.dlGoal) dlGoal('lead_submit','chat'); showSuccess(); }
-        else { console.error('Chat lead submit failed, status', xhr.status); if(window.dlLeadError) dlLeadError('chat', xhr.__dlBlocked ? 'lead blocked: '+xhr.__dlBlocked : 'http '+xhr.status); showChatError(); }
+        else { console.error('Chat lead submit failed, status', xhr.status); if(window.dlLeadError) dlLeadError('chat', xhr.__dlBlocked ? 'lead blocked: '+xhr.__dlBlocked : xhr.__dlPhone ? 'dl-phone: '+xhr.__dlPhone : 'http '+xhr.status); showChatError(); }
       }
     };
     xhr.onerror=function(){
