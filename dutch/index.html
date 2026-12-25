@@ -2724,12 +2724,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   }
 
   function showChatError(){
-    var lang=botLang();
+    /* botLang() есть только на /russian/ (переключатель RU/EN). Здесь её вызов
+       падал с ReferenceError: при отказе сервера или обрыве связи чат молча
+       замирал, и человек не видел ни ошибки, ни кнопки «Попробовать снова». */
     var win=document.getElementById('dl-chat-window');
     var hdr='<div class="dl-ch"><div class="dl-ch-av">🎓</div><div class="dl-ch-info"><h4>DoubleLang</h4><span>Online</span></div><button class="dl-ch-close" id="dl-cls">✕</button></div>';
-    var text=lang==='en'
-      ? {t:'Something went wrong',p:'Your request wasn\'t sent. Please try again or message us on WhatsApp.',btn:'Try again'}
-      : {t:'Что-то пошло не так',p:'Заявка не отправилась. Попробуйте ещё раз или напишите нам в WhatsApp.',btn:'Попробовать снова'};
+    var text={t:'Что-то пошло не так',p:'Заявка не отправилась. Попробуйте ещё раз или напишите нам в WhatsApp.',btn:'Попробовать снова'};
     var body='<div class="dl-msgs" style="justify-content:center;align-items:center;"><div class="dl-success"><div class="dl-s-icon">⚠️</div><h3>'+text.t+'</h3><p>'+text.p+'</p><a href="'+WA_LINK+'" target="_blank" rel="noopener" class="dl-wa-btn">WhatsApp</a><button onclick="dlRestartChat()" style="margin-top:10px;background:none;border:1.5px solid rgba(0,0,0,.15);border-radius:99px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;">'+text.btn+'</button></div></div>';
     win.innerHTML=hdr+body;
     var cls=document.getElementById('dl-cls');
