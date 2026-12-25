@@ -1544,7 +1544,7 @@ document.addEventListener('DOMContentLoaded', loadSavedReviews);
     <div class="pricing-grid" style="justify-content:center">
       <div class="price-card reveal s1" id="pcard-0">
         <h3 class="price-type">Русскоязычный преподаватель</h3>
-        <div class="price-amount">от 23 <span>€</span></div>
+        <div class="price-amount">от 24 <span>€</span></div>
         <div class="price-per">за урок · 60 минут</div>
         <ul class="price-features">
           <li><span class="ok">✓</span>Объяснение на доступном языке</li>
@@ -1556,7 +1556,7 @@ document.addEventListener('DOMContentLoaded', loadSavedReviews);
       </div>
       <div class="price-card reveal s2" id="pcard-1">
 <h3 class="price-type">Носитель языка</h3>
-        <div class="price-amount">от 26 <span>€</span></div>
+        <div class="price-amount">от 28 <span>€</span></div>
         <div class="price-per">за урок · 60 минут</div>
         <ul class="price-features">
           <li><span class="ok">✓</span>Языковое совершенствование</li>
@@ -2473,13 +2473,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 
   function dlGetPriceText(){
     var path=window.location.pathname;
-    var ruPrice='23';
+    var ruPrice='24';
     if(path.indexOf('/german')!==-1||path.indexOf('german/')!==-1) ruPrice='14';
     if(path.indexOf('/english')!==-1||path.indexOf('english/')!==-1) ruPrice='20';
     if(path.indexOf('/french')!==-1||path.indexOf('french/')!==-1) ruPrice='18';
     if(path.indexOf('/serbian')!==-1||path.indexOf('serbian/')!==-1) ruPrice='16';
     var pricingUrl=dlGetPricingUrl();
-    return 'Занятия с русскоязычным преподавателем — <b>от '+ruPrice+' €</b>, с носителем языка — <b>от 26 €</b>.<br>Пакеты на 5, 10, 20, 30 и 50 занятий — чем больше, тем выгоднее.<br><b>Первый пробный урок — бесплатно!</b><br><a href="'+pricingUrl+'" style="color:#2aa39a;font-weight:700;">📋 Посмотреть все тарифы →</a>';
+    return 'Занятия с русскоязычным преподавателем — <b>от '+ruPrice+' €</b>, с носителем языка — <b>от 28 €</b>.<br>Пакеты на 5, 10, 20 и 30 занятий — чем больше, тем выгоднее.<br><b>Первый пробный урок — бесплатно!</b><br><a href="'+pricingUrl+'" style="color:#2aa39a;font-weight:700;">📋 Посмотреть все тарифы →</a>';
   }
   function dlGetPricingUrl(){
     return 'pricing.html';

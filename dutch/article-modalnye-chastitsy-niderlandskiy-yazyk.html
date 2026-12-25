@@ -578,8 +578,11 @@ function artSubmit(btn){ return dlArtSend(btn); }
     if(path.indexOf('/english')!==-1||path.indexOf('english/')!==-1) ruPrice='20';
     if(path.indexOf('/french')!==-1||path.indexOf('french/')!==-1) ruPrice='18';
     if(path.indexOf('/serbian')!==-1||path.indexOf('serbian/')!==-1) ruPrice='16';
+    var natPrice='26', packs='5, 10, 20, 30 и 50';
+    /* нидерландский: цены с 2026-12 (33/29/27/24 и 38/35/31/28), пакета на 50 нет */
+    if(path.indexOf('/dutch')!==-1||path.indexOf('dutch/')!==-1){ ruPrice='24'; natPrice='28'; packs='5, 10, 20 и 30'; }
     var pricingUrl=dlGetPricingUrl();
-    return 'Занятия с русскоязычным преподавателем — <b>от '+ruPrice+' €</b>, с носителем языка — <b>от 26 €</b>.<br>Пакеты на 5, 10, 20, 30 и 50 занятий — чем больше, тем выгоднее.<br><b>Первый пробный урок — бесплатно!</b><br><a href="'+pricingUrl+'" style="color:#2aa39a;font-weight:700;">📋 Посмотреть все тарифы →</a>';
+    return 'Занятия с русскоязычным преподавателем — <b>от '+ruPrice+' €</b>, с носителем языка — <b>от '+natPrice+' €</b>.<br>Пакеты на '+packs+' занятий — чем больше, тем выгоднее.<br><b>Первый пробный урок — бесплатно!</b><br><a href="'+pricingUrl+'" style="color:#2aa39a;font-weight:700;">📋 Посмотреть все тарифы →</a>';
   }
   function dlGetPricingUrl(){
     return 'pricing.html';
