@@ -346,3 +346,7 @@ h1,h2,.st b,.lv .level-badge{font-family:Unbounded,Montserrat,sans-serif;font-we
 .blog-cat,.blog-body>p{display:none}.blog-read{position:absolute;inset:0;opacity:0}
 #teachers .hd{margin-bottom:34px}
 #modal-title{padding-right:48px}
+/* ошибка в телефоне: dl-phone.js ставит светлый фон строкой стиля — текст на нём тёмный */
+.fm input[style*="background"],.fm input[style*="background"]~span{color:var(--ink)!important}.hero .fm:not(.lt) .dl-phone-error{color:#ffd9d2!important}
+/* зона нажатия галочки шире: подсказка под телефоном сдвигает форму во время нажатия */
+.fm .ck{position:relative}.fm .ck::before{content:"";position:absolute;inset:-6px 0}.fm .ck>*{position:relative}.fm .ck>span{pointer-events:none}.fm .ck>span a{pointer-events:auto}
