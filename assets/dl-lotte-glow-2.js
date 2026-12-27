@@ -45,6 +45,10 @@ css.textContent = `.lt-voice.gl>img{visibility:hidden}.lt-voice.gl{background:#f
 .lt-voice.dk{color:#f4fbf8;background:#010403}.lt-voice.dk :is(b,q){text-shadow:0 0 10px rgba(0,24,18,.85)}.lt-voice.dk small{color:#b4cbc4}
 .lt-voice.dk .lg-b{color:#f4fbf8;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.07)}
 .lt-voice.dk .lt-orb{background:radial-gradient(circle at 32% 20%,rgba(226,255,246,.75) 0,rgba(70,190,155,.4) 32%,rgba(3,44,35,.9) 72%,rgba(20,150,115,.9) 100%);box-shadow:inset 0 .5cqw 1cqw rgba(255,255,255,.8),inset 0 -3cqw 6cqw -2cqw rgba(110,255,210,.7),0 0 18cqw -1cqw rgba(24,214,160,.5)}
+.lg-c{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 16px;font:600 13px/1 Montserrat,Manrope,system-ui,sans-serif;color:#4f585e}.lg-c span+button~span{margin-left:12px}
+.lg-c button{position:relative;width:48px;height:48px;flex:none;padding:0;border:0;border-radius:50%;display:grid;place-items:center;overflow:hidden;cursor:pointer;color:#2d504b;background:linear-gradient(#fff,#fdfbfa 48%,#ebeeed 66%,#fbfdfc);box-shadow:0 0 0 1px rgba(150,175,168,.4),0 6px 12px -6px rgba(61,71,68,.35);transition:box-shadow .25s,transform .25s}
+.lg-c button:hover{transform:scale(1.06)}.lg-c .on{box-shadow:0 0 0 2px #fff,0 0 0 5px #3f8a7a,0 8px 16px -6px rgba(20,90,72,.5)}.lg-c svg{width:23px;height:23px}.lg-c img{width:100%;height:100%;object-fit:cover}.lg-c button:last-child{color:#eafff7;background:linear-gradient(#123a30,#04110d)}
+@media (min-width:1024px){.lg-c{position:absolute;z-index:3;left:calc(100% + 16px);top:50%;translate:0 -50%;flex-direction:column;gap:11px;margin:0}.lg-c span+button~span{margin:12px 0 0}}
 .lt-voice.dk .lt-orb i{border-color:rgba(120,255,214,.6)}.lt-voice.dk .lt-seg{background:rgba(255,255,255,.1);box-shadow:none}.lt-voice.dk .lt-seg button:not(.on){color:#b4cbc4}`;
 document.head.append(css);
 const layer = (cv, P) => {
@@ -65,6 +69,19 @@ document.querySelectorAll('.lt-voice').forEach(vo => {
   back.className = 'lg-b lg-l'; back.innerHTML = I('<path d="M15 5l-7 7 7 7"/>'); th.className = 'lg-b lg-r'; th.type = 'button';
   let main = null, bar, raf = 0, last = 0, T = 3, L = .2, dark = false, D = 0, seen = false;
   const theme = () => { vo.classList.toggle('dk', dark); th.innerHTML = dark ? SUN : MOON; th.setAttribute('aria-label', dark ? 'Светлая тема' : 'Тёмная тема'); };
+  /* выбор рядом с телефоном: чей голос и какая тема. Из другой вкладки сначала открывает «Общение» */
+  const sg = vo.querySelectorAll('.lt-seg button'), fr = vo.closest('.lph') || vo.closest('.lt-scr').parentNode, wide = matchMedia('(min-width:1024px)');
+  const box = document.createElement('div'); box.className = 'lg-c'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Голос и тема Lotte');
+  box.innerHTML = '<span>Голос</span><button type="button" aria-label="Женский голос"></button><button type="button" aria-label="Мужской голос"></button><span>Тема</span><button type="button" aria-label="Светлая тема">' + SUN + '</button><button type="button" aria-label="Тёмная тема">' + MOON + '</button>';
+  const bt = [...box.querySelectorAll('button')], faces = vo.querySelectorAll('.lt-face img'); let who = -1;
+  faces.forEach((f, k) => { const i = f.cloneNode(); i.alt = ''; bt[k].append(i); });
+  const mark = () => { const m = +vo.classList.contains('lt-man'); bt.forEach((b, k) => { const on = k < 2 ? k === m : k - 2 === +dark; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+  const place = () => wide.matches ? fr.append(box) : fr.before(box); fr.style.position = 'relative'; place(); wide.addEventListener('change', place);
+  bt.forEach((b, k) => b.onclick = () => { if (k < 2) { who = k; sg[k].click(); } else setDark(k === 3); mark();
+    if (!vo.closest('.lt-v')) { const t = fr.parentNode.querySelectorAll('[aria-label="Что показать"] button'); t[t.length - 1].click(); } });
+  sg.forEach((b, k) => b.addEventListener('click', () => who = k));
+  new MutationObserver(mark).observe(vo, {attributes: true, attributeFilter: ['class']});
+  const setDark = d => { dark = d; if (main) { theme(); if (RM) { D = +dark; draw(); } } };
   const level = s => { const say = vo.classList.contains('lt-say'); if (!say && !vo.classList.contains('lt-hear')) return .12 + .08 * Math.sin(s * 3);
     return (say ? .5 : .28) + Math.abs(Math.sin(s * 5.1) * Math.sin(s * 2.3 + 1) * .8 + Math.sin(s * 9.7) * .25) * (say ? .55 : .4); };
   const draw = () => { main(T, L, D); bar && bar(T, L, D); };
@@ -72,10 +89,12 @@ document.querySelectorAll('.lt-voice').forEach(vo => {
     L += (level(n / 1000) - L) * Math.min(1, d * 8); T += d * (.8 + L * 1.5); D += (dark - D) * Math.min(1, d * 6); draw(); };
   const sync = () => { const on = seen && !!vo.closest('.lt-v');
     if (on && main === null) { vo.querySelector('img').after(c1, nav, back, th); main = layer(c1, 0) || false; bar = main && layer(nav.firstChild, 1);
-      if (main) { vo.classList.add('gl'); theme(); th.onclick = () => { dark = !dark; theme(); if (RM) { D = +dark; draw(); } }; } else [c1, nav, back, th].forEach(e => e.remove()); }
+      if (main) { vo.classList.add('gl'); theme(); th.onclick = () => { setDark(!dark); mark(); }; } else [c1, nav, back, th].forEach(e => e.remove()); }
+    if (on && who >= 0) sg[who].click();
     if (!main) return; cancelAnimationFrame(raf); raf = 0;
     if (on) RM ? draw() : raf = requestAnimationFrame(tick); };
   new MutationObserver(sync).observe(vo.parentNode, {attributes: true, attributeFilter: ['class']});
+  mark();
   new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(vo.parentNode);
 });
 })();
