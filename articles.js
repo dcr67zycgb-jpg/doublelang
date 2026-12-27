@@ -89,7 +89,14 @@
     setTimeout(function () { revealCards(grid); }, 1400);
   }
 
+  // 127 КБ списка статей не нужны на первом экране: берём, когда блог уже близко
   function boot() {
+    var g = document.querySelector('.blog-grid');
+    if (!g || !window.IntersectionObserver) return load();
+    new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '1500px' }).observe(g);
+  }
+
+  function load() {
     var lang = pageLang();
     fetch('/articles.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
