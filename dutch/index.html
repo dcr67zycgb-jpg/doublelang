@@ -1340,7 +1340,7 @@ window.dlLeadError=dlLeadError;
       </div>
       <div class="lt-track" id="lt-track">
         <div class="lt-dev">
-          <div class="lt-tabs" role="group" aria-label="Что показать"><button type="button" data-k="0">Разговор</button><button type="button" data-k="1">Ошибки</button><button type="button" data-k="2">Задание</button><button type="button" data-k="3">Голос</button></div>
+          <div class="lt-tabs" role="group" aria-label="Что показать"><button type="button" data-k="0">Разговор</button><button type="button" data-k="1">Ошибки</button><button type="button" data-k="2">Задание</button><button type="button" data-k="3">Общение</button></div>
           <div class="lt-ph"><div class="lt-scr">
             <img src="/assets/lotte-screen-chat-v1.webp" alt="Переписка с Lotte AI в личном кабинете" width="700" height="1515" loading="lazy">
             <div class="lt-chat"><div class="lt-in"></div></div>
@@ -3008,4 +3008,5 @@ set(1);if(!RM){addEventListener('scroll',function(){w=w||requestAnimationFrame(s
 /* телефон: без закрепления, переписка идёт сама, пока её видно; вкладка её останавливает */
 if(!RM&&ph.matches)new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();play=setInterval(function(){if(to<N)set(to+1);else clearInterval(play)},1500)},{threshold:.5}).observe(sc)})();
 </script>
+<script src="/assets/dl-lotte-glow-1.js" defer></script>
 </body>
