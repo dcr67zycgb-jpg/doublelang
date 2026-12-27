@@ -6,7 +6,7 @@ const SHARE = 0.2;
 const TAGS = ['fbclid', 'gclid', 'yclid', 'ttclid', 'utm_source'];
 
 // Событие split_old / split_new в Google Аналитике
-const ga = v => `<script>(function(){(window.dataLayer=window.dataLayer||[]).push(arguments)})('event','split_${v}')</script>`;
+const ga = v => `<script>(function(){(window.dataLayer=window.dataLayer||[]).push(arguments)})('event','split_${v}',{send_to:'G-76DFCGSGG6'})</script>`;
 
 // Метка «старая» в Метрике и в заявке; у новой страницы такая уже есть
 const OLD = `<script>(function(){try{ym(110288328,'params',{variant:'old'})}catch(e){}
