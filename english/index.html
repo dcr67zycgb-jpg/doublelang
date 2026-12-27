@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="yandex-verification" content="0b462f20c4d6f19b" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" as="image" href="../assets/hero-london-w.webp" media="(min-width:821px)" fetchpriority="high">
+<link rel="preload" as="image" href="../assets/hero-london-m.webp" media="(max-width:820px)" fetchpriority="high">
   <title>Курсы английского языка онлайн — Школа DoubleLang</title>
   <meta name="description" content="Индивидуальный английский онлайн с опытными преподавателями. Подготовка к IELTS, TOEFL, Cambridge. С нуля до разговорного уровня. Пробный урок бесплатно.">
   <link rel="canonical" href="https://doublelang-online-school.com/english/">
@@ -223,7 +225,8 @@ nav.scrolled .nav-logo img { filter:brightness(0) invert(1); }
 
 /* HERO PHOTO BACKGROUND */
 .hero-blobs, #hero-canvas, .hero-scene { display:none !important; }
-.hero-photo { position:absolute; inset:0; z-index:0; background:url('../assets/hero-london.webp') center/cover no-repeat; animation:kenburns 28s ease-in-out infinite alternate; will-change:transform; }
+.hero-photo { position:absolute; inset:0; z-index:0; background:url('../assets/hero-london-w.webp') center/cover no-repeat; animation:kenburns 28s ease-in-out infinite alternate; will-change:transform; }
+@media (max-width:820px){.hero-photo{background-image:url('../assets/hero-london-m.webp')}}
 .hero-photo::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.06); z-index:1; }
 
 
@@ -1072,7 +1075,7 @@ window.dlGoal=dlGoal;
         <div class="laptop">
           <div class="laptop-screen">
             <div class="laptop-cam"></div>
-            <img src="../assets/platform-english.png" alt="Платформа DoubleLang" loading="lazy">
+            <img src="../assets/platform-english-w.webp" alt="Платформа DoubleLang" loading="lazy">
           </div>
           <div class="laptop-base"><div class="laptop-notch"></div></div>
         </div>
