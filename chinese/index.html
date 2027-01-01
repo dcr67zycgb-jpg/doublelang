@@ -1083,13 +1083,13 @@ brow:P('M14 -25C18 -37 32 -38 42 -28C48 -24 50 -29 48 -34C56 -28 52 -18 42 -20C3
 let W,H,D,S,S0,L,sq=$('.sq'),form=$('.nh [data-form]'),way=[],hd={x:-200,y:200},n=[],ph=0,leg=0,f=1,fx=1,ang=0,jw=0,fire=[],sp=0,raf=0,last=0,vis=1,bl=0,heat=0;
 const rest=$('.rest'),top0=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
 const lay=()=>{W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,sm()?2:1.75);S=sm()?.62:cl(W/1440,.8,1.15);S0=S;L=11*S;c.width=W*D;c.height=H*D;
-const q=sm()?[-26,W+26]:[Math.max(38,(W-1240)/2-52),Math.min(W-38,W-(W-1240)/2+52)],r0=top0(rest);let k=0,pb=0;way=[];
+const q=sm()?[92,W-92]:[Math.max(38,(W-1240)/2-52),Math.min(W-38,W-(W-1240)/2+52)],r0=top0(rest);let k=0,pb=0;way=[];
 [...rest.querySelectorAll(':scope>section')].filter(e=>e.offsetHeight).forEach(e=>{const t=top0(e),h=e.querySelector('.lp,h2')||e,a=pb||t-20,b=top0(h);way.push([t==r0?t+(sm()?30:44):a+(b-a)*.5,q[(k+1)%2],q[k%2]]);k++;const w=e.querySelector('.wr')||e;pb=e.id=='reviews'?t+e.offsetHeight-60:top0(e)+e.offsetHeight-parseFloat(getComputedStyle(e).paddingBottom)});way.q=q;hy0=sm()&&sq?top0(sq)+sq.offsetHeight*.44:0};
 /* где дракон должен быть при такой прокрутке: в просвете бежит поперёк, вдоль блока спускается по краю */
 const at=()=>{const s=scrollY,F=s+H*.56,r=sm()?190:270;if(!way.length)return[0,0];
 const y0=way[0][0]-r,q=cl(s/Math.max(1,y0-H*.56));S=S0*(1+(sm()?.3:.5)*(1-q));L=11*S;
 if(F<y0){const e=way[0][1];if(sm()){const y=hy0,z=ss(cl(s/170));return[W*.47+(W+150-W*.47)*z,y+z*40+ss(cl((s-170)/Math.max(1,y0-H*.56-170)))*(y0-y-40)]}return[W*.44+(e-W*.44)*ss(q),H*.77+q*(y0-H*.77)]}
-let i=way.length-1;while(i&&F<way[i][0]-r)i--;const [y,a,b]=way[i],t=ss(cl((F-y+r)/(2*r)));if(F>y+r){const nx=way[i+1],e=nx?nx[0]-r:F+1,u=F-y-r;return[b+Math.sin(u/150)*(sm()?8:14),Math.min(F-r+Math.min(u,r),F)]}
+let i=way.length-1;while(i&&F<way[i][0]-r)i--;const [y,a,b]=way[i],t=ss(cl((F-y+r)/(2*r)));if(F>y+r){const nx=way[i+1],e=nx?nx[0]-r:F+1,u=F-y-r;return sm()?[b,Math.min(y+Math.max(0,u-110)*2.2,F)]:[b+Math.sin(u/150)*14,Math.min(F-r+Math.min(u,r),F)]}
 return[a+(b-a)*t,y-Math.sin(t*PI*3)*(sm()?7:12)]};
 const init=()=>{const [x0,y]=at(),x=scrollY<9?-60:x0;hd={x:x-(x>W/2?-1:1)*60,y};n=Array.from({length:N},(_,i)=>({x:hd.x-(x>W/2?-1:1)*i*L,y:hd.y-i,f:x>W/2?-1:1}));f=x>W/2?-1:1};
 const wid=i=>{const t=i/(N-1);return S*(t<.12?13+t*50:19*Math.pow(1-(t-.12)/.88,.72)+1.5)};
