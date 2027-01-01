@@ -20,7 +20,7 @@ const init=p=>{const [x0,y]=p||at(),x=!p&&scrollY<9?-60:x0;hd={x:x-(x>W/2?-1:1)*
 /* остановка на уровнях: прилетел, встал за стеной, смотрит на человека */
 const PO=[[0,0],[-5,38],[-26,78],[-34,120],[-10,158],[22,192],[24,232],[-8,262],[-58,262],[-104,240],[-140,252]],PL=(()=>{const o=[[0,0,0]];for(let i=0;i<PO.length-1;i++){const a=PO[Math.max(0,i-1)],b=PO[i],e=PO[i+1],d=PO[Math.min(PO.length-1,i+2)];for(let k=1;k<=16;k++){const t=k/16,h=j=>.5*(2*b[j]+(e[j]-a[j])*t+(2*a[j]-5*b[j]+4*e[j]-d[j])*t*t+(3*b[j]-a[j]-3*e[j]+d[j])*t*t*t),x=h(0),y=h(1),z=o.at(-1);o.push([x,y,z[2]+Math.hypot(x-z[0],y-z[1])])}}return o})(),PE=PL.at(-1)[2];
 const pose=u=>{const d=u*PE;let i=1;while(i<PL.length-1&&PL[i][2]<d)i++;const a=PL[i-1],b=PL[i],t=(d-a[2])/(b[2]-a[2]||1);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
-const seat=()=>{if(sm()){const r=$('#rs2 svg').getBoundingClientRect(),k=r.width/1240,q=$('#rs2'),x=W*(.68-.42*q.scrollLeft/Math.max(1,q.scrollWidth-q.clientWidth)),tb=$('.lvt').getBoundingClientRect().bottom,y=r.top+(196-((x-r.left)/k-130)*.145)*k;return y>H*.34&&y<H*.82?{x,y:scrollY+Math.max(y-196*S,tb+88*S),k:1}:null}{const e=$('#levels'),v=e.firstElementChild,a=e.getBoundingClientRect(),b=v.getBoundingClientRect();if(a.top<=40&&a.bottom>H*1.1){const r=$('#rs2 svg').getBoundingClientRect(),k=r.width/1240;return{x:r.left+860*k,y:scrollY+Math.max(r.top+97*k-250*S0,150),k:1}}
+const seat=()=>{if(sm()){const lt=$('#lch .ltb').getBoundingClientRect();if(lt.top>H*.24&&lt.top<H*.97)return{x:W*.52,y:lt.top+scrollY-62*S0/.62,k:2};const r=$('#rs2 svg').getBoundingClientRect(),k=r.width/1240,q=$('#rs2'),x=W*(.68-.42*q.scrollLeft/Math.max(1,q.scrollWidth-q.clientWidth)),tb=$('.lvt').getBoundingClientRect().bottom,y=r.top+(196-((x-r.left)/k-130)*.145)*k;return y>H*.34&&y<H*.82?{x,y:scrollY+Math.max(y-196*S,tb+88*S),k:1}:null}{const e=$('#levels'),v=e.firstElementChild,a=e.getBoundingClientRect(),b=v.getBoundingClientRect();if(a.top<=40&&a.bottom>H*1.1){const r=$('#rs2 svg').getBoundingClientRect(),k=r.width/1240;return{x:r.left+860*k,y:scrollY+Math.max(r.top+97*k-250*S0,150),k:1}}
 const lo=$('.rest .lo'),a2=lo.parentElement.getBoundingClientRect();if(a2.top<=lo.offsetTop-0&&a2.top<130&&a2.bottom>H*.86){const a=lo.querySelector('h2').getBoundingClientRect(),u=lo.querySelector('p').getBoundingClientRect(),r=lo.querySelector('.lph').getBoundingClientRect(),x0=Math.max(a.left+a.width*.5,u.left+Math.min(u.width,570)),x=(x0+r.left)/2;if(r.left-x0>150*S0)return{x:r.left-98*S0,y:scrollY+H*.34,k:2}}}
 return null};
 /* след головы: тело идёт строго по нему, поэтому не складывается */
@@ -121,7 +121,7 @@ const tick=(t,dt)=>{const cs=coil(dt),co1=cs==1;if(co1){st0=null;pw=sm1=0;trl();
 ph+=(.05+sp*.014)*dt;leg+=(sp*.045/S)*dt;if(!co1)fol(dt);
 const hx=n[0].x-n[3].x,hy=n[0].y-n[3].y;if(si==1)f=sd;else if(fa<.3&&Math.abs(hx)>L*1.6)f=Math.sign(hx);if(!co1)n[0].f+=((si==1?sd:f)-n[0].f)*.07*dt;
 /* взгляд: в полёте голова смотрит по ходу, на остановке шея доворачивает её к человеку */
-const lk=si==1&&pw>PE*.86||!co1&&!si&&still>26&&sp<.8&&scrollY>H*.6&&(!sm()||way.some(w=>Math.abs(w[0]-hd.y)<60))||co1&&still>34&&sp<.5&&n[0].v;
+const lk=si==1&&pw>PE*.86||!co1&&!si&&still>26&&sp<.8&&scrollY>H*.6||co1&&still>34&&sp<.5&&n[0].v;
 fa=cl(fa+(lk?.017:-.024)*dt);ro+=cl(((f>0?0:-PI)-ro)*.1,-.09,.09)*dt;const a1=Math.atan2(hy,hx),lv=f>0?-.14:PI+.14;calm+=((si==1?pw>PE*.45:sp<1.2)-calm)*.04*dt;let da=Math.atan2(Math.sin(a1-ang),Math.cos(a1-ang));const l2=Math.atan2(Math.sin(lv-a1),Math.cos(lv-a1));da+=cl(l2,-1.1,1.1)*calm;ang+=cl(da*.16,-.11,.11)*dt;
 const u=ss(fa),yw=Math.sin(ph*.31)*.16,pt=.3+Math.sin(ph*.43)*.07,F0=qx(qa(Math.sin(ph*.27)*.06,0,0,1),qx(qa(-pt,1,0,0),qa(-PI/2+yw,0,1,0)));RM3=qm(ql(qx(qa(ang,0,0,1),qa(ro,1,0,0)),F0,u));ph2=fa>.97?ph2+dt:70;
 /* огонь: пока бежит поперёк, и короткий выдох, когда стоит */
@@ -130,7 +130,7 @@ if(go&&jw>.4&&(fa>.95||fa<.05)){const k=S*1.14,M=RM3,fr=fa>.5;for(let j=0;j<4;j+
 lx=hd.x;ly=hd.y;fire=fire.filter(p=>{p.a+=dt;p.x+=(p.vx+p.bx)*dt;p.y+=(p.vy+p.by)*dt;p.vx*=.96;p.bx*=.985;p.by*=.95;p.vy=p.vy*.95-.1*dt*S;return p.a<p.m});
 bl=bl>0?bl-dt:Math.random()<.006?7:0};let hz=1,calm=0,hy0=0,lx=0,ly=0,idle=0,ph2=0;
 const fr=t=>{raf=0;if(!vis||document.hidden)return;if(!document.querySelector('dialog[open]')){const dt=cl((t-last)/16.7,.3,2.2);if(t-last>=(idle>40&&!fire.length?30:12)){last=t;tick(t,dt);draw()}}raf=requestAnimationFrame(fr)};
-window.__dr={lay,init,tick,draw,at:()=>at(),st:()=>({hd,sp,ang,f,heat,fire:fire.length,way,fa,sm1,on,en,th,pw,ang,hv}),stop(){vis=0}};
+window.__dr={lay,init,tick,draw,at:()=>at(),st:()=>({hd,sp,ang,f,heat,fire:fire.length,way,fa,sm1,on,en,th,pw,still,sp,ang,hv}),stop(){vis=0}};
 lay();init();new ResizeObserver(()=>{const h=innerHeight,w=innerWidth;if(w!=W||Math.abs(h-H)>120)lay();else{const k=H;lay();H=h}}).observe(rest);addEventListener('resize',()=>{if(innerWidth!=W||innerHeight>H)lay()});
 const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(fr)}};document.addEventListener('visibilitychange',wake);
 RM?c.remove():wake()}
