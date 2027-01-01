@@ -115,11 +115,30 @@
 /article-delf-2026.html                  /french/article-delf-2026.html            301
 /article-francophonie.html               /french/article-francophonie.html         301
 
+# Слияние дублей, вторая волна (01.01.2027). Файлы удалены, вернуть - из истории git.
+/dutch/article-vysshee-obrazovanie-niderlandy-postuplenie.html /dutch/article-postuplenie-universitet-niderlandy-2026.html 301!
+/dutch/article-vysshee-obrazovanie-niderlandy-postuplenie /dutch/article-postuplenie-universitet-niderlandy-2026.html 301!
+/dutch/article-ucheba-universitet-niderlandy-yazyk.html /dutch/article-postuplenie-universitet-niderlandy-2026.html 301!
+/dutch/article-ucheba-universitet-niderlandy-yazyk /dutch/article-postuplenie-universitet-niderlandy-2026.html 301!
+/dutch/article-sobesedovanie-na-niderlandskom-yazyke.html /dutch/article-sobesedovanie-niderlandskiy-yazyk.html 301!
+/dutch/article-sobesedovanie-na-niderlandskom-yazyke /dutch/article-sobesedovanie-niderlandskiy-yazyk.html 301!
+/dutch/article-medicinskaya-leksika-niderlandskiy-vrach-apteka.html /dutch/article-medicinskaya-strakhovka-vrach-niderlandy-leksika.html 301!
+/dutch/article-medicinskaya-leksika-niderlandskiy-vrach-apteka /dutch/article-medicinskaya-strakhovka-vrach-niderlandy-leksika.html 301!
+/french/article-otkryt-schet-francuzskiy-bank-leksika.html /french/article-otkrytie-scheta-bank-francia-instrukcia.html 301!
+/french/article-otkryt-schet-francuzskiy-bank-leksika /french/article-otkrytie-scheta-bank-francia-instrukcia.html 301!
+/french/article-arenda-zhilya-francia-yazyk-obyavleniya.html /french/article-arenda-zhilya-francia-dogovor-nayma.html 301!
+/french/article-arenda-zhilya-francia-yazyk-obyavleniya /french/article-arenda-zhilya-francia-dogovor-nayma.html 301!
+/russian/article-pristavochnye-glagoly-dvizheniya-russkiy.html /russian/article-russian-verbs-of-motion.html 301!
+/russian/article-pristavochnye-glagoly-dvizheniya-russkiy /russian/article-russian-verbs-of-motion.html 301!
+/portuguese/article-siple-a2-podtverzhdenie-urovnya-portugalskogo.html /portuguese/article-ciple-2026.html 301!
+/portuguese/article-siple-a2-podtverzhdenie-urovnya-portugalskogo /portuguese/article-ciple-2026.html 301!
+/serbian/article-serbskiy-glagoly-sovershenniy-vid-praktika.html /serbian/article-vidy-glagola-serbskiy-yazyk.html 301!
+/serbian/article-serbskiy-glagoly-sovershenniy-vid-praktika /serbian/article-vidy-glagola-serbskiy-yazyk.html 301!
+
 # Слияние дублей (06.11.2026). Пары тем, где генератор написал одну статью дважды
 # (вплоть до одинакового H1). Слабая ведёт на сильную; сильная выбрана по Search
 # Console за 27.07–25.10, при пустых данных — по статусу индекса и объёму.
-# ⚠️ Флаг «!» обязателен: файлы слабых статей НЕ удалены (откат = убрать строки),
-# и без флага Netlify отдал бы файл раньше правила. Бесрасширенная форма ведёт
+# Файлы слабых статей удалены 01.01.2027 (вернуть - из истории git). Бесрасширенная форма ведёт
 # сразу на сильную, а не через .html слабой — иначе цепочка из двух 301.
 /english/article-phrasal-verbs-everyday-english-guide-2026.html         /english/article-phrasal-verbs-real-life-english-2026.html 301!
 /english/article-phrasal-verbs-everyday-english-guide-2026              /english/article-phrasal-verbs-real-life-english-2026.html 301!
@@ -139,8 +158,8 @@
 /german/article-modalnye-glagoly-nemeckij-guide                         /german/article-nemeckie-modalnye-glagoly-guide.html 301!
 /french/article-mestoimennye-narechiya-en-y-francuzskiy.html            /french/article-mestoimeniya-en-y-francuzskiy.html 301!
 /french/article-mestoimennye-narechiya-en-y-francuzskiy                 /french/article-mestoimeniya-en-y-francuzskiy.html 301!
-/french/article-arenda-zhilya-francia-leksika-gid.html                  /french/article-arenda-zhilya-francia-yazyk-obyavleniya.html 301!
-/french/article-arenda-zhilya-francia-leksika-gid                       /french/article-arenda-zhilya-francia-yazyk-obyavleniya.html 301!
+/french/article-arenda-zhilya-francia-leksika-gid.html                  /french/article-arenda-zhilya-francia-dogovor-nayma.html 301!
+/french/article-arenda-zhilya-francia-leksika-gid                       /french/article-arenda-zhilya-francia-dogovor-nayma.html 301!
 /serbian/article-shkola-serbia-rebenok-dokumenty-adaptaciya.html        /serbian/article-shkola-serbiya-rebenok-leksika-adaptaciya.html 301!
 /serbian/article-shkola-serbia-rebenok-dokumenty-adaptaciya             /serbian/article-shkola-serbiya-rebenok-leksika-adaptaciya.html 301!
 /serbian/article-bankovskiy-schet-dokumenty-serbiya-leksika.html        /serbian/article-otkrytie-scheta-bank-birokratiya-serbia.html 301!
@@ -265,7 +284,6 @@
 /dutch/article-golandskie-idiomy-vyrazheniya-razgovornaya-rech /dutch/article-golandskie-idiomy-vyrazheniya-razgovornaya-rech.html 301!
 /dutch/article-inburgering-2026                                /dutch/article-inburgering-2026.html                           301!
 /dutch/article-knm-ekzamen-znanie-obshchestva-niderlandy       /dutch/article-knm-ekzamen-znanie-obshchestva-niderlandy.html  301!
-/dutch/article-medicinskaya-leksika-niderlandskiy-vrach-apteka /dutch/article-medicinskaya-leksika-niderlandskiy-vrach-apteka.html 301!
 /dutch/article-medicinskaya-strakhovka-vrach-niderlandy-leksika /dutch/article-medicinskaya-strakhovka-vrach-niderlandy-leksika.html 301!
 /dutch/article-modalnye-chastitsy-niderlandskiy-yazyk          /dutch/article-modalnye-chastitsy-niderlandskiy-yazyk.html     301!
 /dutch/article-mvv-2026                                        /dutch/article-mvv-2026.html                                   301!
@@ -277,14 +295,11 @@
 /dutch/article-postuplenie-universitet-niderlandy-2026         /dutch/article-postuplenie-universitet-niderlandy-2026.html    301!
 /dutch/article-predlogi-mesta-napravleniya-niderlandskiy       /dutch/article-predlogi-mesta-napravleniya-niderlandskiy.html  301!
 /dutch/article-scheidbare-werkwoorden-niderlandskiy            /dutch/article-scheidbare-werkwoorden-niderlandskiy.html       301!
-/dutch/article-sobesedovanie-na-niderlandskom-yazyke           /dutch/article-sobesedovanie-na-niderlandskom-yazyke.html      301!
 /dutch/article-sobesedovanie-niderlandskiy-yazyk               /dutch/article-sobesedovanie-niderlandskiy-yazyk.html          301!
 /dutch/article-sokrascheniya-smstaal-niderlandskiy             /dutch/article-sokrascheniya-smstaal-niderlandskiy.html        301!
 /dutch/article-staatsexamen-nt2-2026                           /dutch/article-staatsexamen-nt2-2026.html                      301!
-/dutch/article-ucheba-universitet-niderlandy-yazyk             /dutch/article-ucheba-universitet-niderlandy-yazyk.html        301!
 /dutch/article-vlaams-vs-nederlands                            /dutch/article-vlaams-vs-nederlands.html                       301!
 /dutch/article-voorwaardelijke-zinnen-niderlandskiy            /dutch/article-voorwaardelijke-zinnen-niderlandskiy.html       301!
-/dutch/article-vysshee-obrazovanie-niderlandy-postuplenie      /dutch/article-vysshee-obrazovanie-niderlandy-postuplenie.html 301!
 /english/article-british-vs-american                           /english/article-british-vs-american.html                      301!
 /english/article-business-english-job-interview-2026           /english/article-business-english-job-interview-2026.html      301!
 /english/article-cambridge-b2-first-fce-2026-guide             /english/article-cambridge-b2-first-fce-2026-guide.html        301!
@@ -303,7 +318,6 @@
 /english/article-pte-academic-2026                             /english/article-pte-academic-2026.html                        301!
 /english/article-toefl-ibt-2026-guide                          /english/article-toefl-ibt-2026-guide.html                     301!
 /french/article-arenda-zhilya-francia-dogovor-nayma            /french/article-arenda-zhilya-francia-dogovor-nayma.html       301!
-/french/article-arenda-zhilya-francia-yazyk-obyavleniya        /french/article-arenda-zhilya-francia-yazyk-obyavleniya.html   301!
 /french/article-campus-france-postuplenie-2026                 /french/article-campus-france-postuplenie-2026.html            301!
 /french/article-concordance-des-temps-francuzskiy              /french/article-concordance-des-temps-francuzskiy.html         301!
 /french/article-cv-lettre-motivation-francuzskiy-standart      /french/article-cv-lettre-motivation-francuzskiy-standart.html 301!
@@ -315,7 +329,6 @@
 /french/article-glagoly-dvizheniya-predlogi-francuzskiy        /french/article-glagoly-dvizheniya-predlogi-francuzskiy.html   301!
 /french/article-medicinskaya-strahovka-zdravoohranenie-francia /french/article-medicinskaya-strahovka-zdravoohranenie-francia.html 301!
 /french/article-mestoimeniya-en-y-francuzskiy                  /french/article-mestoimeniya-en-y-francuzskiy.html             301!
-/french/article-otkryt-schet-francuzskiy-bank-leksika          /french/article-otkryt-schet-francuzskiy-bank-leksika.html     301!
 /french/article-otkrytie-scheta-bank-francia-instrukcia        /french/article-otkrytie-scheta-bank-francia-instrukcia.html   301!
 /french/article-passe-compose-imparfait-francuzskiy            /french/article-passe-compose-imparfait-francuzskiy.html       301!
 /french/article-poisk-raboty-francia-sobesedovanie-yazyk       /french/article-poisk-raboty-francia-sobesedovanie-yazyk.html  301!
@@ -371,11 +384,9 @@
 /portuguese/article-pt-br                                      /portuguese/article-pt-br.html                                 301!
 /portuguese/article-pt-citizenship                             /portuguese/article-pt-citizenship.html                        301!
 /portuguese/article-rabota-portugalia-resume-sobesedovanie     /portuguese/article-rabota-portugalia-resume-sobesedovanie.html 301!
-/portuguese/article-siple-a2-podtverzhdenie-urovnya-portugalskogo /portuguese/article-siple-a2-podtverzhdenie-urovnya-portugalskogo.html 301!
 /portuguese/article-subjuntivo-portugues-guide                 /portuguese/article-subjuntivo-portugues-guide.html            301!
 /russian/article-delovoy-russkiy-email-perepiska-s-kollegami   /russian/article-delovoy-russkiy-email-perepiska-s-kollegami.html 301!
 /russian/article-kompleksnyy-ekzamen-russkiy-istoriya-zakonodatelstvo-2026 /russian/article-kompleksnyy-ekzamen-russkiy-istoriya-zakonodatelstvo-2026.html 301!
-/russian/article-pristavochnye-glagoly-dvizheniya-russkiy      /russian/article-pristavochnye-glagoly-dvizheniya-russkiy.html 301!
 /russian/article-russian-cases                                 /russian/article-russian-cases.html                            301!
 /russian/article-russian-citizenship                           /russian/article-russian-citizenship.html                      301!
 /russian/article-russian-verb-aspect                           /russian/article-russian-verb-aspect.html                      301!
@@ -436,7 +447,6 @@
 /greek/article-grecheskie-vremena-glagolov-aorist-imperfekt    /greek/article-grecheskie-vremena-glagolov-aorist-imperfekt.html 301!
 /japanese/article-yaponskie-glagoly-dvizheniya-chastitsy       /japanese/article-yaponskie-glagoly-dvizheniya-chastitsy.html  301!
 /portuguese/article-lozhnye-druzya-perevodchika-portugalskiy   /portuguese/article-lozhnye-druzya-perevodchika-portugalskiy.html 301!
-/serbian/article-serbskiy-glagoly-sovershenniy-vid-praktika    /serbian/article-serbskiy-glagoly-sovershenniy-vid-praktika.html 301!
 /spanish/article-ispanskie-konnektory-slozhnye-predlozheniya   /spanish/article-ispanskie-konnektory-slozhnye-predlozheniya.html 301!
 /spanish/article-ucheba-v-universitete-ispanii                 /spanish/article-ucheba-v-universitete-ispanii.html            301!
 

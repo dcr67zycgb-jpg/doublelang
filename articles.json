@@ -66,17 +66,6 @@
     "date": "2026-09-24"
   },
   {
-    "id": "serbskiy-glagoly-sovershenniy-vid-praktika",
-    "lang": "sr",
-    "title": "Сербские глаголы совершенного и несовершенного вида в разговорной речи",
-    "excerpt": "Статья разбирает употребление сербских глагольных видов в бытовых ситуациях и диалогах, с акцентом на разговорные конструкции, которые не встречаются ",
-    "cover": "/assets/blog-serbskiy-glagoly-sovershenniy-vid-praktika-cover.png",
-    "url": "/serbian/article-serbskiy-glagoly-sovershenniy-vid-praktika.html",
-    "category": "Язык",
-    "readtime": "10 мин чтения",
-    "date": "2026-09-24"
-  },
-  {
     "id": "ispanskie-konnektory-slozhnye-predlozheniya",
     "lang": "es",
     "title": "Испанские соединительные слова и коннекторы: как связывать сложные предложения и звучать естественно",
@@ -217,17 +206,6 @@
     "url": "/greek/article-medicinskaya-leksika-grecheskiy-vrach.html",
     "category": "Язык",
     "readtime": "11 мин чтения",
-    "date": "2026-09-21"
-  },
-  {
-    "id": "pristavochnye-glagoly-dvizheniya-russkiy",
-    "lang": "ru",
-    "title": "Russian Verbs of Motion with Prefixes: Complete Guide",
-    "excerpt": "Статья объясняет систему приставок при глаголах движения (при-, у-, под-, в-, вы- и др.), помогая иностранцам понять логику образования и употребления",
-    "cover": "/assets/blog-pristavochnye-glagoly-dvizheniya-russkiy-cover.png",
-    "url": "/russian/article-pristavochnye-glagoly-dvizheniya-russkiy.html",
-    "category": "Язык",
-    "readtime": "11 min",
     "date": "2026-09-21"
   },
   {
@@ -682,28 +660,6 @@
     "date": "2026-09-09"
   },
   {
-    "id": "medicinskaya-leksika-niderlandskiy-vrach-apteka",
-    "lang": "nl",
-    "title": "Медицинская лексика на нидерландском: как объясниться у врача и в аптеке",
-    "excerpt": "Разбор ключевой медицинской лексики и фраз для приёма у врача, вызова скорой и общения в аптеке, а также культурные особенности голландской системы зд",
-    "cover": "/assets/blog-medicinskaya-leksika-niderlandskiy-vrach-apteka-cover.png",
-    "url": "/dutch/article-medicinskaya-leksika-niderlandskiy-vrach-apteka.html",
-    "category": "Язык",
-    "readtime": "11 мин чтения",
-    "date": "2026-09-07"
-  },
-  {
-    "id": "otkryt-schet-francuzskiy-bank-leksika",
-    "lang": "fr",
-    "title": "Как открыть счёт во французском банке и не запутаться в терминах",
-    "excerpt": "Пошаговая инструкция по открытию банковского счёта во Франции с разбором ключевой финансовой лексики и типичных сложностей для иностранцев.",
-    "cover": "/assets/blog-otkryt-schet-francuzskiy-bank-leksika-cover.png",
-    "url": "/french/article-otkryt-schet-francuzskiy-bank-leksika.html",
-    "category": "Иммиграция",
-    "readtime": "12 мин чтения",
-    "date": "2026-09-07"
-  },
-  {
     "id": "russkie-chislitelnye-v-rechi",
     "lang": "ru",
     "title": "Russian Numbers and Cases: How to Say Dates, Prices and Phone Numbers Without Mistakes",
@@ -803,17 +759,6 @@
     "date": "2026-09-02"
   },
   {
-    "id": "arenda-zhilya-francia-yazyk-obyavleniya",
-    "lang": "fr",
-    "title": "Аренда жилья во Франции: лексика и общение на французском",
-    "excerpt": "Разбор лексики и типовых фраз для поиска и аренды жилья во Франции, включая понимание договора найма и общение с агентствами.",
-    "cover": "/assets/blog-arenda-zhilya-francia-yazyk-obyavleniya-cover.png",
-    "url": "/french/article-arenda-zhilya-francia-yazyk-obyavleniya.html",
-    "category": "Иммиграция",
-    "readtime": "10 мин чтения",
-    "date": "2026-09-02"
-  },
-  {
     "id": "kanji-sistema-zapominaniya",
     "lang": "ja",
     "title": "Кандзи без слёз: система запоминания иероглифов для взрослых",
@@ -822,17 +767,6 @@
     "url": "/japanese/article-kanji-sistema-zapominaniya.html",
     "category": "Язык",
     "readtime": "10 мин чтения",
-    "date": "2026-09-02"
-  },
-  {
-    "id": "siple-a2-podtverzhdenie-urovnya-portugalskogo",
-    "lang": "pt",
-    "title": "Экзамен SIPLE португальский: как подтвердить уровень A2 для документов",
-    "excerpt": "Разбор экзамена SIPLE как альтернативы CIPLE: формат, отличия, сложность заданий и пошаговая подготовка для тех, кому нужно официально подтвердить уро",
-    "cover": "/assets/blog-siple-a2-podtverzhdenie-urovnya-portugalskogo-cover.png",
-    "url": "/portuguese/article-siple-a2-podtverzhdenie-urovnya-portugalskogo.html",
-    "category": "Экзамены",
-    "readtime": "11 мин чтения",
     "date": "2026-09-02"
   },
   {
@@ -1210,28 +1144,6 @@
     "date": "2026-08-26"
   },
   {
-    "id": "ucheba-universitet-niderlandy-yazyk",
-    "lang": "nl",
-    "title": "Учеба в университете Нидерландов на нидерландском языке: как поступить и не утонуть в лекциях",
-    "excerpt": "Разбираем требования к уровню нидерландского для поступления в вузы Нидерландов, тесты (NT2, TOEFL, IELTS), особенности академического языка лекций и ",
-    "cover": "/assets/blog-ucheba-universitet-niderlandy-yazyk-cover.png",
-    "url": "/dutch/article-ucheba-universitet-niderlandy-yazyk.html",
-    "category": "Учёба",
-    "readtime": "12 мин чтения",
-    "date": "2026-08-25"
-  },
-  {
-    "id": "vysshee-obrazovanie-niderlandy-postuplenie",
-    "lang": "nl",
-    "title": "Высшее образование в Нидерландах: как поступить на бакалавриат и магистратуру",
-    "excerpt": "Подробный гид по системе высшего образования Нидерландов: требования к уровню нидерландского языка, отличия HBO и WO, поступление для русскоязычных ст",
-    "cover": "/assets/blog-vysshee-obrazovanie-niderlandy-postuplenie-cover.png",
-    "url": "/dutch/article-vysshee-obrazovanie-niderlandy-postuplenie.html",
-    "category": "Учёба",
-    "readtime": "12 мин чтения",
-    "date": "2026-08-25"
-  },
-  {
     "id": "business-english-job-interview-2026",
     "lang": "en",
     "title": "Английский для собеседования: как получить оффер от международной компании",
@@ -1417,17 +1329,6 @@
     "category": "Язык",
     "readtime": "12 min read",
     "date": "2026-08-24"
-  },
-  {
-    "id": "sobesedovanie-na-niderlandskom-yazyke",
-    "lang": "nl",
-    "title": "Собеседование на нидерландском языке: как подготовиться и получить работу в Нидерландах",
-    "excerpt": "Пошаговое руководство по подготовке к собеседованию на нидерландском: типичные вопросы, фразы с переводом, деловой этикет и ошибки русскоязычных соискателей.",
-    "cover": "/assets/blog-sobesedovanie-na-niderlandskom-yazyke-cover.png",
-    "url": "/dutch/article-sobesedovanie-na-niderlandskom-yazyke.html",
-    "category": "Работа",
-    "readtime": "10 мин чтения",
-    "date": "2026-08-21"
   },
   {
     "id": "pte-academic-2026",
