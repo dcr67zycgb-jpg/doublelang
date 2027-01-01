@@ -478,7 +478,7 @@ h1,h2,.pc2 .v,.st b,.lv li strong,.rc strong,.ex2 b{font-family:Unbounded,Montse
 .ex2 b small{font-family:Montserrat,sans-serif;letter-spacing:0}
 @media(max-width:640px){#home h1{letter-spacing:-.05em}}
 .pk3 li:first-child{white-space:nowrap;letter-spacing:-.02em}.sp h3{text-wrap:balance}
-.tsw:empty{display:none}.fm .btn.err{color:#fff;background:#b23a36}</style>
+.tsw:empty{display:none}.fm .btn.err{color:#fff;background:#b23a36}.er.on{height:auto!important;min-height:24px;line-height:1.35;padding:3px 0}</style>
 </head><body><!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-559PV245" height="0" width="0" style="display:none;visibility:hidden;position:absolute;"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) --><script>
@@ -618,8 +618,13 @@ const TS='0x4AAAAAAEAI2McenZ8Dd80i',tsR=e=>{if(e.dataset.on)return;const go=()=>
 let who='';/* преподаватель, к которому записываются */
 const LEAD='https://app.doublelang-online-school.com/api/crm/webhooks/lead',NEWS='Согласен получать полезную информацию по почте',V=' · новая страница',SRC='https://doublelang-online-school.com/dutch/';
 const post=b=>fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:SRC,page:location.href,calltime:'',...b})}).then(r=>{if(!r.ok)throw new Error('lead http '+r.status)});
-const dlLead=(f,te)=>{const b=f.querySelector('.btn'),ts=f.querySelector('[name="cf-turnstile-response"]')?.value||'';te.classList.toggle('on',!ts);if(!ts||b.disabled)return;
-const bl=who?'teacher_card':f.dataset.b,mail=f.email.value.trim(),news=f.news.checked,t=b.textContent;b.disabled=true;b.classList.remove('err');b.textContent='Отправляем…';
+/* ждём токен Cloudflare до 20 с и отправляем сами: человеку не надо жать второй раз */
+const tok=f=>new Promise(ok=>{let n=0;const g=()=>{const v=f.querySelector('[name="cf-turnstile-response"]')?.value;if(v||++n>80)return ok(v||'');setTimeout(g,250)};g()});
+const dlLead=async(f,te)=>{const b=f.querySelector('.btn');if(b.disabled)return;
+const bl=who?'teacher_card':f.dataset.b,mail=f.email.value.trim(),news=f.news.checked,t=b.textContent;b.disabled=true;b.classList.remove('err');b.textContent='Проверяем…';
+const h=setTimeout(()=>{te.textContent='Проверяем, что вы не робот. Если появилась галочка, отметьте её.';te.classList.add('on')},5000),ts=await tok(f);clearTimeout(h);te.classList.toggle('on',!ts);
+if(!ts){te.textContent='Проверка не прошла, заявка не отправлена. Нажмите ещё раз или напишите нам в WhatsApp.';b.disabled=false;b.textContent=t;dlLeadError(bl,new Error('turnstile'));try{turnstile.reset(f.querySelector('.tsw'))}catch(_){}return}
+b.textContent='Отправляем…';
 post({'cf-turnstile-response':ts,phone:f.tel.value.trim(),name:f.nm.value.trim(),email:mail,goal:who?'Запись к преподавателю':'Пробный урок',teacher:who,block:bl,message:'Заявка из: '+({hero_form:'форма в первом экране',modal:'модалка',teacher_card:'карточка преподавателя'})[bl]+V,wa_consent:f.wa.checked,news,...(news&&{news_consent_text:NEWS,news_consent_at:new Date().toISOString()})})
 .then(()=>{dlGoal('lead_submit',bl,{variant:'new'});try{sessionStorage.setItem('dl_lead_sent','1')}catch(e){}location.href='/dutch/thank-you.html'})
 .catch(e=>{console.error('Lead submit failed:',e);dlLeadError(bl,e);b.disabled=false;b.classList.add('err');b.textContent='Ошибка — попробуйте ещё раз';try{turnstile.reset(f.querySelector('.tsw'))}catch(_){}})};
@@ -754,7 +759,7 @@ q.querySelector('.csk').onclick=()=>{me('Оставить номер');tel()};q.
 const tel=async()=>{if(!await say('Оставьте номер телефона. Менеджер позвонит и подберёт время.'))return;
 q.innerHTML=`<form novalidate><div class="cf"><input type="tel" id="dl-phone-inp" autocomplete="tel" placeholder="+31 6 12 34 56 78" aria-label="Номер телефона"><button class="btn s">Отправить</button></div><p class="ce" role="alert"></p><div class="tsw"></div><p>Нажимая «Отправить», вы соглашаетесь на <a href="${S}privacy.html" target="_blank" rel="noopener">обработку персональных данных</a>.</p></form>`;
 const f=q.firstChild,n=f.querySelector('input'),er=t=>{f.querySelector('.ce').textContent=t};tsR(f.querySelector('.tsw'));if(window.IMask){const k=IMask(n,{mask:'+{0000000000000}'});k.value=u.tel||window.__dlDial||''}else n.value=u.tel||window.__dlDial||'';
-f.onsubmit=e=>{e.preventDefault();const v=n.value.trim(),c=window.DLPhone?.validate(v),ts=f.querySelector('[name="cf-turnstile-response"]')?.value;if(v.replace(/\D/g,'').length<10||c&&!c.ok){er(c&&!c.ok&&c.message||'Проверьте номер: нужно не меньше 10 цифр с кодом страны.');return n.focus()}if(!ts)return er('Подождите пару секунд: проверяем, что вы не робот.');u.tel=v;me(v);send(ts)};n.focus({preventScroll:true});end()};
+f.onsubmit=async e=>{e.preventDefault();const v=n.value.trim(),c=window.DLPhone?.validate(v);if(v.replace(/\D/g,'').length<10||c&&!c.ok){er(c&&!c.ok&&c.message||'Проверьте номер: нужно не меньше 10 цифр с кодом страны.');return n.focus()}if(f.dataset.w)return;f.dataset.w=1;er('Отправляем…');const ts=await tok(f);f.dataset.w='';if(!ts){dlLeadError('chat',new Error('turnstile'));try{turnstile.reset(f.querySelector('.tsw'))}catch(_){}return er('Проверка не прошла, номер не отправлен. Попробуйте ещё раз.')}u.tel=v;me(v);send(ts)};n.focus({preventScroll:true});end()};
 const send=async ts=>{q.innerHTML='';const d=add('cb ty','<u></u><u></u><u></u>');let e0;try{await post({'cf-turnstile-response':ts,phone:u.tel,name:'',goal:'',block:'chat',message:'Заявка из: чат'+V})}catch(e){e0=e}d.remove();
 if(e0){console.error('Chat lead submit failed',e0);dlLeadError('chat',e0);add('cdn cno',`<b>Заявка не отправилась</b><p>Попробуйте ещё раз или напишите нам. Номер сохранили.</p>${X2}`);return btns([['Отправить ещё раз',tel,1]])}
 dlGoal('lead_submit','chat',{variant:'new'});try{sessionStorage.setItem('dl_lead_sent','1')}catch(e){}add('cdn',`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M15 25l6.500 6.500L34 18"/></svg><b>Заявка принята!</b><p>Менеджер свяжется с вами в ближайшее время. Не хотите ждать?</p>${X2}`);btns([['Задать вопрос',()=>menu('Слушаю вас.')]])};
