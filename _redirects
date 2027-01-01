@@ -45,6 +45,8 @@
 /pricespanishnative    /spanish/pricing.html?type=native     200
 /pricegreek            /greek/pricing.html?type=russian      200
 /pricegreeknative      /greek/pricing.html?type=native       200
+/pricechinese          /chinese/pricing.html?type=russian    200
+/pricechinesenative    /chinese/pricing.html?type=native     200
 /priceportuguese       /portuguese/pricing.html?type=russian 200
 /priceportuguesenative /portuguese/pricing.html?type=native  200
 /priceturkish          /turkish/pricing.html?type=russian    200
@@ -181,6 +183,7 @@
 /german/privacy                              /german/privacy.html                         301!
 /german/refund                               /german/refund.html                          301!
 /greek/pricing                               /greek/pricing.html                          301!
+/chinese/pricing                             /chinese/pricing.html                        301!
 /japanese/pricing                            /japanese/pricing.html                       301!
 /oferta                                      /oferta.html                                 301!
 /portuguese/pricing                          /portuguese/pricing.html                     301!
