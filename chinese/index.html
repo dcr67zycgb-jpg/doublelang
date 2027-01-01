@@ -567,6 +567,7 @@ body:not(:has(#blog .blog-card)) :is(#blog,a[href="#blog"],li:has(>a[href="#blog
 @media (min-width:821px){#exams .hd h2{font-size:clamp(34px,3.1vw,46px);max-width:none}#exams .hd{margin-bottom:20px}#exams .ex2 li{padding:18px 24px!important}#exams .ex2 b{font-size:32px!important}.mp{grid-template-columns:1fr 1fr!important;gap:40px!important}}
 @media (min-width:821px) and (max-height:800px){#exams .hd h2{font-size:34px}#exams .hd p{font-size:16px;margin-top:8px}#exams .hd{margin-bottom:12px}#exams .ex2{gap:10px!important}#exams .ex2 li{padding:11px 20px!important}#exams .ex2 p{font-size:14px;line-height:1.4}}
 @media (min-width:821px) and (max-height:800px){#levels .hd{margin-bottom:0}#lv{margin-top:96px!important}}
+@media (max-width:820px){#rs2{margin-top:44px!important}}
 </style>
 </head><body><!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-559PV245" height="0" width="0" style="display:none;visibility:hidden;position:absolute;"></iframe></noscript>
@@ -1094,7 +1095,7 @@ const init=()=>{const [x0,y]=at(),x=scrollY<9?-60:x0;hd={x:x-(x>W/2?-1:1)*60,y};
 /* остановка на уровнях: прилетел, встал за стеной, смотрит на человека */
 const PO=[[0,0],[-5,38],[-26,78],[-34,120],[-10,158],[22,192],[24,232],[-8,262],[-58,262],[-104,240],[-140,252]],PL=(()=>{const o=[[0,0,0]];for(let i=0;i<PO.length-1;i++){const a=PO[Math.max(0,i-1)],b=PO[i],e=PO[i+1],d=PO[Math.min(PO.length-1,i+2)];for(let k=1;k<=16;k++){const t=k/16,h=j=>.5*(2*b[j]+(e[j]-a[j])*t+(2*a[j]-5*b[j]+4*e[j]-d[j])*t*t+(3*b[j]-a[j]-3*e[j]+d[j])*t*t*t),x=h(0),y=h(1),z=o.at(-1);o.push([x,y,z[2]+Math.hypot(x-z[0],y-z[1])])}}return o})(),PE=PL.at(-1)[2];
 const pose=u=>{const d=u*PE;let i=1;while(i<PL.length-1&&PL[i][2]<d)i++;const a=PL[i-1],b=PL[i],t=(d-a[2])/(b[2]-a[2]||1);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
-const seat=()=>{if(sm()){const r=$('#rs2 svg').getBoundingClientRect(),k=r.width/1240,x=W*.66,y=r.top+(196-((x-r.left)/k-130)*.145)*k;return y>H*.34&&y<H*.82?{x,y:y+scrollY-196*S,k:1}:null}{const e=$('#levels'),v=e.firstElementChild,a=e.getBoundingClientRect(),b=v.getBoundingClientRect();if(a.top<=40&&a.bottom>H*1.1){const r=$('#rs2 svg').getBoundingClientRect(),k=r.width/1240;return{x:r.left+860*k,y:scrollY+Math.max(r.top+97*k-250*S0,150),k:1}}
+const seat=()=>{if(sm()){const r=$('#rs2 svg').getBoundingClientRect(),k=r.width/1240,q=$('#rs2'),x=W*(.68-.42*q.scrollLeft/Math.max(1,q.scrollWidth-q.clientWidth)),tb=$('.lvt').getBoundingClientRect().bottom,y=r.top+(196-((x-r.left)/k-130)*.145)*k;return y>H*.34&&y<H*.82?{x,y:scrollY+Math.max(y-196*S,tb+88*S),k:1}:null}{const e=$('#levels'),v=e.firstElementChild,a=e.getBoundingClientRect(),b=v.getBoundingClientRect();if(a.top<=40&&a.bottom>H*1.1){const r=$('#rs2 svg').getBoundingClientRect(),k=r.width/1240;return{x:r.left+860*k,y:scrollY+Math.max(r.top+97*k-250*S0,150),k:1}}
 const lo=$('.rest .lo'),a2=lo.parentElement.getBoundingClientRect();if(a2.top<=lo.offsetTop-0&&a2.top<130&&a2.bottom>H*.86){const a=lo.querySelector('h2').getBoundingClientRect(),u=lo.querySelector('p').getBoundingClientRect(),r=lo.querySelector('.lph').getBoundingClientRect(),x0=Math.max(a.left+a.width*.5,u.left+Math.min(u.width,570)),x=(x0+r.left)/2;if(r.left-x0>150*S0)return{x:r.left-98*S0,y:scrollY+H*.34,k:2}}}
 return null};
 /* след головы: тело идёт строго по нему, поэтому не складывается */
@@ -1103,7 +1104,7 @@ fol=dt=>{const e=tr.at(-1);if(Math.hypot(hd.x-e.x,hd.y-e.y)>2*S)tr.push({x:hd.x,
 /* летит дугой: за кадр голова доворачивает не больше, чем позволяет шея */
 fly=(x,y,dt)=>{const dx=x-hd.x,dy=y-hd.y,d=Math.hypot(dx,dy);if(d<1.5){vl*=.8;return}let e=Math.atan2(dy,dx)-hv;e=Math.atan2(Math.sin(e),Math.cos(e));const lim=(.065+.05*Math.min(1,160*S/d)+vl*.0022)*dt,c=cl(.3+.7*Math.cos(e),.07,1),w=Math.min(d*.1,(sm()?15:24)*S*(d>H*.45?2.2:1.5))*c;hv+=cl(e,-lim,lim);vl+=(w-vl)*.16*dt;const v=Math.min(vl*dt,d),q=d<26*S?cl(1-d/(26*S)):0;hd.x+=(Math.cos(hv)*(1-q)+dx/d*q)*v;hd.y+=(Math.sin(hv)*(1-q)+dy/d*q)*v};
 let en=0,ent=[0,0],tr=[],pl=0,hv=0,vl=0,pw=0,sd=1,ro=0,RM3=[1,0,0,0,1,0,0,0,1];
-const sit=dt=>{const o=seat();if(!o||st0&&st0.k!=o.k){st0=null;pw=sm1=0;if(!o)return 0}const z=S*1.05;if(!st0)sd=hd.x<o.x?1:-1;else if(pw){const y=o.y-st0.y;mv([...n,...fire,...tr,hd],y)}st0=o;o.d=sd;
+const sit=dt=>{const o=seat();if(!o||st0&&st0.k!=o.k){st0=null;pw=sm1=0;if(!o)return 0}const z=S*1.05;if(!st0)sd=hd.x<o.x?1:-1;else if(pw){const y=o.y-st0.y,x=o.x-st0.x;[...n,...fire,...tr,hd].forEach(e=>{e.x+=x;e.y+=y})}st0=o;o.d=sd;
 const q0=pose(1),fx0=o.x+sd*q0[0]*z,fy=o.y+q0[1]*z;if(!pw){if(Math.hypot(fx0-hd.x,fy-hd.y)>16*S){o.tx=fx0;o.ty=fy;return 2}pw=.5}
 pw=Math.min(PE,pw+Math.min((PE-pw)*.06+.25,Math.max(4,vl/z))*dt);const q=pose(1-pw/PE),x=o.x+sd*q[0]*z,y=o.y+q[1]*z,ox=hd.x,oy=hd.y;hd.x+=(x-hd.x)*.5;hd.y+=(y-hd.y)*.5;vl=Math.hypot(hd.x-ox,hd.y-oy)/dt;if(vl>.4)hv=Math.atan2(hd.y-oy,hd.x-ox);sp+=(vl-sp)*.15;sm1=cl(pw/PE*1.4-.4);return 1};
 const geo=()=>{const b=mp.getBoundingClientRect(),k=b.width/425,sy=scrollY;return{x:b.left+160*k,t:b.top+sy+b.height*.1,e:b.top+sy+b.height*.9,k}},
