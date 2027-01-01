@@ -31,10 +31,10 @@ nav#main-nav{position:fixed;top:14px;left:0;right:0;background:none;border:0;box
 
 /* первый экран */
 .art-hero{color:var(--ink);padding:132px 0 0;overflow:hidden;background:radial-gradient(50% 60% at 76% 30%,#ffe7b0,transparent 70%),var(--ptn) 50% 0/72px 72px,#fcf3e2}
-.art-hero::before{inset:auto 0 -1px;height:min(38vw,520px);background:url(/assets/cn-town.svg) 50% 100%/max(100%,900px) auto no-repeat}
+.art-hero::before{inset:auto 0 -1px;height:39vw;background:url(/assets/cn-town.svg) 50% 100%/max(100%,900px) auto no-repeat}
 .art-hero::after{width:min(40vw,520px);height:auto;aspect-ratio:640/400;border-radius:0;filter:none;opacity:1;left:auto;right:-26px;bottom:auto;top:-6px;background:url(/assets/cn-branch.svg) 100% 0/contain no-repeat}
 .art-hero .container{max-width:none;width:min(1240px,100% - 48px);padding:0}
-.art-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 90px;align-items:start;padding-bottom:clamp(250px,27vw,390px)!important}
+.art-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 90px;align-items:start;padding-bottom:max(250px,27vw)!important}
 .art-hero-inner>*{grid-column:1}
 .crumbs{margin:0;color:var(--mut);font-weight:600;font-size:14px}.crumbs a,.crumbs a:hover{color:var(--teal)}
 .art-badge{justify-self:start;background:#fdebc8;border:0;color:#8a4a10;padding:8px 16px;font-size:13px}
@@ -45,7 +45,7 @@ nav#main-nav{position:fixed;top:14px;left:0;right:0;background:none;border:0;box
 .hz b{display:block;font:400 150px/1.05 Mashan,"PingFang SC",serif;color:#b3200f}
 .hz strong{display:block;font:600 30px/1.2 "Noto Sans",Roboto,"Segoe UI",Arial,sans-serif}
 .hz span{font-weight:600;color:var(--mut);font-size:16px}
-.art-drg{height:auto;position:absolute;z-index:1;left:max(-10px,calc(50% - 660px));bottom:clamp(84px,9.5vw,140px);width:min(46vw,620px);pointer-events:none;animation:drg 6s ease-in-out infinite}
+.art-drg{height:auto;position:absolute;z-index:1;left:max(-10px,calc(50% - 660px));bottom:max(84px,9.5vw);width:min(46vw,620px);pointer-events:none;animation:drg 6s ease-in-out infinite}
 @keyframes drg{50%{transform:translateY(-12px) rotate(-.8deg)}}
 
 /* текст */
